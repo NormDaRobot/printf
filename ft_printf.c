@@ -6,31 +6,32 @@
 /*   By: gfiguero <gfiguero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 18:16:08 by gfiguero          #+#    #+#             */
-/*   Updated: 2026/11/21 21:39:44 by gfiguero         ###   ########.fr       */
+/*   Updated: 2026/11/22 11:00:14 by gfiguero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
 /*gets the argument and the char which define its type and print int in the
 screen*/
 int	ft_switch(char type, va_list *arg)
 {
-	if (type  == 'c')
+	if (type == 'c')
 		return (ft_print_c(arg));
 	else if (type == 's')
 		return (ft_print_s(arg));
 	else if (type == 'p')
-		ft_print_p(arg);
+		return (ft_print_p(arg));
 	else if (type == 'd' || type == 'i')
-		ft_print_num(arg);
+		return (ft_print_num(arg));
 	else if (type == 'u')
-		ft_print_u(arg);
+		return (ft_print_u(arg));
 	else if (type == 'x')
-		ft_print_x(arg);
+		return (ft_print_x(arg));
 	else if (type == 'X')
-		ft_print_bigx(arg);
+		return (ft_print_bigx(arg));
 	else if (type == '%')
-		ft_print_percentage(arg);
+		return (ft_print_percentage());
 }
 
 int	ft_printf(const char *format, ...)
